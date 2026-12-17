@@ -136,3 +136,8 @@ gradle test
 2. Selecciona `Devsu-PruebaBanco.postman_collection.json`.
 3. Verifica las variables de colección (`baseUrlClientes` en `http://localhost:8081`, `baseUrlCuentas` en `http://localhost:8082`, `clienteId`, `numeroCuenta`, etc.).
 4. Los endpoints están organizados según los requerimientos funcionales **Clientes (F1)**, **Cuentas (F1)**, **Movimientos (F2 y F3)** y **Reportes (F4 y consultas de transacciones)**.
+
+
+## 6. Repositorio Github
+
+### URL: https://github.com/maocber/devsu-prueba-backend.git
