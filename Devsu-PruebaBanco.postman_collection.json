@@ -1,0 +1,416 @@
+{
+  "info": {
+    "name": "Devsu - Prueba Técnica Microservicios (ms-clientes & ms-cuentas)",
+    "description": "Colección completa con endpoints y casos de prueba (F1-F4) y reportes de transacciones por cuenta y consolidado para ms-clientes (8081) y ms-cuentas (8082) sobre PostgreSQL y RabbitMQ.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrlClientes",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "baseUrlCuentas",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "clienteId",
+      "value": "CLI-001",
+      "type": "string"
+    },
+    {
+      "key": "personaId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "numeroCuenta",
+      "value": "478758",
+      "type": "string"
+    },
+    {
+      "key": "cuentaId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "movimientoId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. ms-clientes - Clientes (F1)",
+      "item": [
+        {
+          "name": "POST Crear Cliente (CLI-001 - Jose Lema)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{clienteId}}\",\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"Masculino\",\n  \"edad\": 35,\n  \"identificacion\": \"1712345678\",\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlClientes}}/clientes",
+              "host": ["{{baseUrlClientes}}"],
+              "path": ["clientes"]
+            }
+          }
+        },
+        {
+          "name": "GET Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlClientes}}/clientes",
+              "host": ["{{baseUrlClientes}}"],
+              "path": ["clientes"]
+            }
+          }
+        },
+        {
+          "name": "GET Obtener Cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlClientes}}/clientes/{{personaId}}",
+              "host": ["{{baseUrlClientes}}"],
+              "path": ["clientes", "{{personaId}}"]
+            }
+          }
+        },
+        {
+          "name": "PUT Actualizar Cliente y Cifrar Contraseña",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{clienteId}}\",\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"Masculino\",\n  \"edad\": 35,\n  \"identificacion\": \"1712345678\",\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\",\n  \"contrasena\": \"9876\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlClientes}}/clientes/{{personaId}}",
+              "host": ["{{baseUrlClientes}}"],
+              "path": ["clientes", "{{personaId}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Eliminar Cliente por ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlClientes}}/clientes/{{personaId}}",
+              "host": ["{{baseUrlClientes}}"],
+              "path": ["clientes", "{{personaId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. ms-cuentas - Cuentas (F1)",
+      "item": [
+        {
+          "name": "POST Crear Cuenta (478758 - Saldo 2000)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{numeroCuenta}}\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 2000,\n  \"estado\": true,\n  \"clienteId\": \"{{clienteId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlCuentas}}/cuentas",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["cuentas"]
+            }
+          }
+        },
+        {
+          "name": "GET Listar Cuentas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/cuentas",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["cuentas"]
+            }
+          }
+        },
+        {
+          "name": "GET Obtener Cuenta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/cuentas/{{cuentaId}}",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["cuentas", "{{cuentaId}}"]
+            }
+          }
+        },
+        {
+          "name": "PUT Actualizar Cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{numeroCuenta}}\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 2000,\n  \"estado\": true,\n  \"clienteId\": \"{{clienteId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlCuentas}}/cuentas/{{cuentaId}}",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["cuentas", "{{cuentaId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. ms-cuentas - Movimientos (F2 y F3)",
+      "item": [
+        {
+          "name": "POST Movimiento Retiro Válido (-575) - F2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{numeroCuenta}}\",\n  \"fecha\": \"2026-12-16\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 575\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlCuentas}}/movimientos",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["movimientos"]
+            }
+          }
+        },
+        {
+          "name": "POST Movimiento Depósito Válido (+300) - F2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{numeroCuenta}}\",\n  \"fecha\": \"2026-12-16\",\n  \"tipoMovimiento\": \"Deposito\",\n  \"valor\": 300\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlCuentas}}/movimientos",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["movimientos"]
+            }
+          }
+        },
+        {
+          "name": "POST Movimiento Sin Saldo Suficiente (400) - F3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{numeroCuenta}}\",\n  \"fecha\": \"2026-12-16\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 99999\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlCuentas}}/movimientos",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["movimientos"]
+            }
+          }
+        },
+        {
+          "name": "GET Listar Movimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/movimientos",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["movimientos"]
+            }
+          }
+        },
+        {
+          "name": "GET Obtener Movimiento por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/movimientos/{{movimientoId}}",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["movimientos", "{{movimientoId}}"]
+            }
+          }
+        },
+        {
+          "name": "PUT Actualizar Movimiento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{numeroCuenta}}\",\n  \"fecha\": \"2026-12-16\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 575\n}"
+            },
+            "url": {
+              "raw": "{{baseUrlCuentas}}/movimientos/{{movimientoId}}",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["movimientos", "{{movimientoId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. ms-cuentas - Reportes (F4)",
+      "item": [
+        {
+          "name": "GET Estado de Cuenta por Cliente y Rango de Fechas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/reportes?clienteId={{clienteId}}&fechaInicio=2026-12-01&fechaFin=2026-12-31",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["reportes"],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "{{clienteId}}"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Transacciones por Cuenta (Sin Fechas)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/reportes/cuentas/{{numeroCuenta}}/transacciones",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["reportes", "cuentas", "{{numeroCuenta}}", "transacciones"]
+            }
+          }
+        },
+        {
+          "name": "GET Transacciones por Cuenta (Filtradas por Fecha)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/reportes/cuentas/{{numeroCuenta}}/transacciones?fechaInicio=2026-12-01&fechaFin=2026-12-31",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["reportes", "cuentas", "{{numeroCuenta}}", "transacciones"],
+              "query": [
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Todas las Transacciones (Global Sin Filtros)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/reportes/transacciones",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["reportes", "transacciones"]
+            }
+          }
+        },
+        {
+          "name": "GET Todas las Transacciones (Filtradas por Cliente y Fechas)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrlCuentas}}/reportes/transacciones?clienteId={{clienteId}}&fechaInicio=2026-12-01&fechaFin=2026-12-31",
+              "host": ["{{baseUrlCuentas}}"],
+              "path": ["reportes", "transacciones"],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "{{clienteId}}"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
